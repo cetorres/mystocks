@@ -1,0 +1,14 @@
+// Signing settings shared by everyone who builds MyStocks.
+//
+// To sign with your own Apple developer team, create Config/Signing.local.xcconfig next to
+// this file. Git ignores it. For example:
+//
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   PRODUCT_BUNDLE_IDENTIFIER = com.example.MyStocks
+//
+// Without it, Xcode signs the app to run locally on your Mac.
+
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.cetorres.MyStocks
+
+#include? "Signing.local.xcconfig"

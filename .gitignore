@@ -1,0 +1,27 @@
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+
+# Build products and packages
+*.app
+*.dmg
+*.zip
+
+# Personal signing settings (see Config/Signing.xcconfig)
+Config/Signing.local.xcconfig
+
+# Local secrets. Never commit these.
+.env
+*.env
+
+# Python (Design/AppIcon/make_icon.py)
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Screenshot script report (Design/Screenshots/capture.swift)
+capture-debug.txt
