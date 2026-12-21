@@ -376,13 +376,20 @@ final class PortfolioStore {
         save()
     }
 
-    /// Reorders using offsets from the visible (custom-ordered) list.
-    func move(fromOffsets source: IndexSet, toOffset destination: Int) {
+    /// Moves a stock to where another one is in the visible (custom-ordered) list, for drag and
+    /// drop. Returns false if either symbol isn't in the list.
+    @discardableResult
+    func move(_ symbol: String, onto target: String) -> Bool {
         var visible = visibleHoldings
-        visible.move(fromOffsets: source, toOffset: destination)
+        guard symbol != target,
+              let from = visible.firstIndex(where: { $0.symbol == symbol }),
+              let to = visible.firstIndex(where: { $0.symbol == target })
+        else { return false }
+        visible.insert(visible.remove(at: from), at: to)
         let visibleSymbols = Set(visible.map(\.symbol))
         holdings = visible + holdings.filter { !visibleSymbols.contains($0.symbol) }
         save()
+        return true
     }
 
     func moveToTop(_ symbol: String) {

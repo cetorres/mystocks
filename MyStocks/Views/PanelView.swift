@@ -70,18 +70,19 @@ struct PortfolioView: View {
                 EmptyPortfolioView()
                     .frame(height: Self.listHeight(rowCount: 0))
             } else {
-                List {
-                    ForEach(rows) { holding in
-                        StockRow(holding: holding)
-                            .listRowInsets(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
+                // A plain stack in a scroll view, not a List. On macOS a List is an AppKit table with
+                // a hosting view per row, and on macOS 26 those rows can get stuck in a layout loop
+                // that AppKit ends by terminating the app.
+                ScrollView {
+                    VStack(spacing: 2) {
+                        ForEach(rows) { holding in
+                            StockRow(holding: holding)
+                                .modifier(ReorderableRow(symbol: holding.symbol, enabled: settings.sortOrder == .custom))
+                        }
                     }
-                    .onMove(perform: moveAction)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 5)
                 }
-                .listStyle(.plain)
-                .scrollContentBackground(.hidden)
-                .environment(\.defaultMinListRowHeight, 40)
                 .frame(height: Self.listHeight(rowCount: rows.count))
             }
 
@@ -106,11 +107,31 @@ struct PortfolioView: View {
     private static func listHeight(rowCount: Int) -> CGFloat {
         min(max(CGFloat(rowCount) * 52 + 10, 300), 470)
     }
+}
 
-    private var moveAction: ((IndexSet, Int) -> Void)? {
-        guard settings.sortOrder == .custom else { return nil }
-        let store = self.store
-        return { source, destination in store.move(fromOffsets: source, toOffset: destination) }
+/// Drag a row onto another to move it there. Only in the custom sort order.
+private struct ReorderableRow: ViewModifier {
+    @Environment(PortfolioStore.self) private var store
+    let symbol: String
+    let enabled: Bool
+    @State private var isTargeted = false
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .draggable(symbol)
+                .dropDestination(for: String.self) { items, _ in
+                    guard let source = items.first else { return false }
+                    return store.move(source, onto: symbol)
+                } isTargeted: { isTargeted = $0 }
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(Color.accentColor, lineWidth: 1.5)
+                        .opacity(isTargeted ? 1 : 0)
+                )
+        } else {
+            content
+        }
     }
 }
 

@@ -48,7 +48,7 @@ It captures only the menu bar item and the open panel, places them on a clean ba
 
 **Adding a stock.** The + at the top opens the Add Stock window. Search Yahoo Finance by symbol or company, or use the symbol as typed, then enter your shares, the average cost per share, and a note if you like. Leave shares at 0 to just watch the price.
 
-**Editing.** Use Edit Position on a stock's page, or right-click its row for Edit, Show in Menu Bar, Move to Top, Delete, and links to Yahoo Finance and the Stocks app. Deleting a stock you own shares of asks first. Drag rows to reorder them, or use the sort button at the bottom for symbol, value, today's change, or total return.
+**Editing.** Use Edit Position on a stock's page, or right-click its row for Edit, Show in Menu Bar, Move to Top, Delete, and links to Yahoo Finance and the Stocks app. Deleting a stock you own shares of asks first. Drag a row onto another to move it there, or use the sort button at the bottom for symbol, value, today's change, or total return.
 
 ## Settings
 
