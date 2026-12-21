@@ -68,7 +68,7 @@ enum DemoData {
             fiftyTwoWeekHigh: stock.close * (1 + seeded(symbol, salt: 3, in: 0.04...0.25)),
             fiftyTwoWeekLow: stock.close * (1 - seeded(symbol, salt: 4, in: 0.20...0.45)),
             marketTime: points.last?.date,
-            marketState: .closed,
+            marketState: .regular,
             sessionDuration: 6.5 * 3600,
             intraday: points
         )
